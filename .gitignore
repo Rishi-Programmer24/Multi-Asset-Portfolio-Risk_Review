@@ -1,0 +1,24 @@
+# Intermediate/stale notebook versions
+risk_review_executed.ipynb
+
+# Leftover debug files
+price_data.csv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.Python
+*.egg-info/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env
+venv/
+.venv/
