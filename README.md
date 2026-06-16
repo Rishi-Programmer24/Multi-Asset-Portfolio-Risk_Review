@@ -1,6 +1,6 @@
 # Independent Risk & Performance Review — GBP Multi-Asset Portfolio
 
-A self-contained Jupyter notebook that runs a full second-line risk review of a GBP-denominated multi-asset fund, written as part of an application for a sovereign wealth fund risk management internship.
+A self-contained Jupyter notebook that runs a full second-line risk review of a GBP-denominated multi-asset fund, built to demonstrate institutional-style risk analysis, portfolio stress testing, and second-line risk challenge.
 
 ---
 
@@ -63,6 +63,32 @@ Run all cells from top to bottom. The notebook downloads live market data from Y
 **Duration figures.** SLXX modified duration is taken from the iShares factsheet (7.52y, May 2025 data). The Section 5 OLS cross-validation produces an empirical estimate of 9.51y — the gap is documented, and the factsheet figure is used for all P&L calculations.
 
 **Weight normalisation in the simulator.** The Section 8 simulator normalises raw slider values to sum to 100% before computing any metric. If you set all four sliders to 25%, the result is identical to 50/50/50/50 — the relative proportions are what matter.
+
+---
+
+## Selected Outputs
+
+### Stress Losses vs Standard Risk Limits
+![Stress Summary](stress_summary.png)
+
+### Tail Risk Blindspot — The Distribution the Model Couldn't See
+![Model Blindspot](model_blindspot.png)
+
+### SLXX Duration Cross-Validation (OLS vs Factsheet)
+![SLXX Duration](slxx_duration.png)
+
+### Return and Risk Attribution by Security
+![Attribution](attribution.png)
+
+---
+
+## What I Learned
+
+This project sharpened one distinction I hadn't fully internalised before building it: the difference between modelled risk and realised stress risk is not just a matter of degree — it is a matter of kind.
+
+The portfolio looks well-behaved in the 2023–2026 calm window. Annualised volatility of 6.85%, a maximum drawdown under 7%, VaR inside £1M per day. All of those numbers are calculated correctly. None of them tell you that the bond allocation — framed as the defensive sleeve — is the dominant driver of loss in a rate-shock scenario, or that the worst day of COVID-19 sits 14 standard deviations from the model's distribution. The model didn't underestimate that event. It declared it impossible.
+
+The practical lesson is that second-line risk work is not about computing more precise VaR estimates. It is about maintaining visibility of the risks that statistical models structurally cannot see: duration concentration, correlation breakdown, and the kind of structural fragility in markets (like LDI leverage) that only shows up in the plumbing, not the price series. Building the stress tests and the sigma-event analysis from scratch — no libraries, every formula in a comment — made that concrete in a way that reading about it does not.
 
 ---
 
