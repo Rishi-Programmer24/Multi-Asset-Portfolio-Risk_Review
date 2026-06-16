@@ -96,15 +96,7 @@ The practical lesson is that second-line risk work is not about computing more p
 
 ```
 .
-├── risk_review.ipynb          # Main deliverable
-├── README.md                  # This file
-├── build_notebook_s1s2.py     # Builder: Sections 1–2
-├── append_section3.py         # Builder: Section 3
-├── append_section4.py         # Builder: Section 4
-├── append_section5.py         # Builder: Section 5
-├── append_section6.py         # Builder: Section 6
-├── append_section7.py         # Builder: Section 7
-├── append_section8.py         # Builder: Section 8
-├── append_section9.py         # Builder: Section 9
-└── *.png                      # Charts saved during execution
+├── risk_review.ipynb    # Main deliverable — fully executed with outputs
+├── README.md
+└── *.png                # 18 charts saved during execution
 ```
